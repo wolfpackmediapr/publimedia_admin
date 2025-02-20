@@ -1,0 +1,673 @@
+<?php 
+session_start();
+ob_start();
+?>
+<?php
+header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); // Date in the past
+header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT"); // Always modified
+header("Cache-Control: private, no-store, no-cache, must-revalidate"); // HTTP/1.1 
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache"); // HTTP/1.0
+?>
+<?php include ("ewconfig.php") ?>
+<?php include ("db.php") ?>
+<?php include ("tarifas_radiotvinfo.php") ?>
+<?php include ("advsecu.php") ?>
+<?php include ("phpmkrfn.php") ?>
+<?php include ("ewupload.php") ?>
+<?php
+if (!IsLoggedIn()) {
+	ob_end_clean();
+	header("Location: login.php");
+	exit();
+}
+?>
+<?php
+
+// Initialize common variables
+$x_id_tarifa_radiotv = NULL;
+$ox_id_tarifa_radiotv = NULL;
+$z_id_tarifa_radiotv = NULL;
+$ar_x_id_tarifa_radiotv = NULL;
+$ari_x_id_tarifa_radiotv = NULL;
+$x_id_tarifa_radiotvList = NULL;
+$x_id_tarifa_radiotvChk = NULL;
+$cbo_x_id_tarifa_radiotv_js = NULL;
+$x_id_medio = NULL;
+$ox_id_medio = NULL;
+$z_id_medio = NULL;
+$ar_x_id_medio = NULL;
+$ari_x_id_medio = NULL;
+$x_id_medioList = NULL;
+$x_id_medioChk = NULL;
+$cbo_x_id_medio_js = NULL;
+$x_programa = NULL;
+$ox_programa = NULL;
+$z_programa = NULL;
+$ar_x_programa = NULL;
+$ari_x_programa = NULL;
+$x_programaList = NULL;
+$x_programaChk = NULL;
+$cbo_x_programa_js = NULL;
+$x_d1 = NULL;
+$ox_d1 = NULL;
+$z_d1 = NULL;
+$ar_x_d1 = NULL;
+$ari_x_d1 = NULL;
+$x_d1List = NULL;
+$x_d1Chk = NULL;
+$cbo_x_d1_js = NULL;
+$x_d2 = NULL;
+$ox_d2 = NULL;
+$z_d2 = NULL;
+$ar_x_d2 = NULL;
+$ari_x_d2 = NULL;
+$x_d2List = NULL;
+$x_d2Chk = NULL;
+$cbo_x_d2_js = NULL;
+$x_d3 = NULL;
+$ox_d3 = NULL;
+$z_d3 = NULL;
+$ar_x_d3 = NULL;
+$ari_x_d3 = NULL;
+$x_d3List = NULL;
+$x_d3Chk = NULL;
+$cbo_x_d3_js = NULL;
+$x_d4 = NULL;
+$ox_d4 = NULL;
+$z_d4 = NULL;
+$ar_x_d4 = NULL;
+$ari_x_d4 = NULL;
+$x_d4List = NULL;
+$x_d4Chk = NULL;
+$cbo_x_d4_js = NULL;
+$x_d5 = NULL;
+$ox_d5 = NULL;
+$z_d5 = NULL;
+$ar_x_d5 = NULL;
+$ari_x_d5 = NULL;
+$x_d5List = NULL;
+$x_d5Chk = NULL;
+$cbo_x_d5_js = NULL;
+$x_d6 = NULL;
+$ox_d6 = NULL;
+$z_d6 = NULL;
+$ar_x_d6 = NULL;
+$ari_x_d6 = NULL;
+$x_d6List = NULL;
+$x_d6Chk = NULL;
+$cbo_x_d6_js = NULL;
+$x_d7 = NULL;
+$ox_d7 = NULL;
+$z_d7 = NULL;
+$ar_x_d7 = NULL;
+$ari_x_d7 = NULL;
+$x_d7List = NULL;
+$x_d7Chk = NULL;
+$cbo_x_d7_js = NULL;
+$x_hora_ini = NULL;
+$ox_hora_ini = NULL;
+$z_hora_ini = NULL;
+$ar_x_hora_ini = NULL;
+$ari_x_hora_ini = NULL;
+$x_hora_iniList = NULL;
+$x_hora_iniChk = NULL;
+$cbo_x_hora_ini_js = NULL;
+$x_hora_fin = NULL;
+$ox_hora_fin = NULL;
+$z_hora_fin = NULL;
+$ar_x_hora_fin = NULL;
+$ari_x_hora_fin = NULL;
+$x_hora_finList = NULL;
+$x_hora_finChk = NULL;
+$cbo_x_hora_fin_js = NULL;
+$x_x15s = NULL;
+$ox_x15s = NULL;
+$z_x15s = NULL;
+$ar_x_x15s = NULL;
+$ari_x_x15s = NULL;
+$x_x15sList = NULL;
+$x_x15sChk = NULL;
+$cbo_x_x15s_js = NULL;
+$x_x30s = NULL;
+$ox_x30s = NULL;
+$z_x30s = NULL;
+$ar_x_x30s = NULL;
+$ari_x_x30s = NULL;
+$x_x30sList = NULL;
+$x_x30sChk = NULL;
+$cbo_x_x30s_js = NULL;
+$x_x45s = NULL;
+$ox_x45s = NULL;
+$z_x45s = NULL;
+$ar_x_x45s = NULL;
+$ari_x_x45s = NULL;
+$x_x45sList = NULL;
+$x_x45sChk = NULL;
+$cbo_x_x45s_js = NULL;
+$x_x60s = NULL;
+$ox_x60s = NULL;
+$z_x60s = NULL;
+$ar_x_x60s = NULL;
+$ari_x_x60s = NULL;
+$x_x60sList = NULL;
+$x_x60sChk = NULL;
+$cbo_x_x60s_js = NULL;
+?>
+<?php
+
+// Load key from QueryString
+$bCopy = true;
+$x_id_tarifa_radiotv = @$_GET["id_tarifa_radiotv"];
+if (($x_id_tarifa_radiotv == "") || (is_null($x_id_tarifa_radiotv))) $bCopy = false;
+
+// Get action
+$sAction = @$_POST["a_add"];
+if (($sAction == "") || ((is_null($sAction)))) {
+	if ($bCopy) {
+		$sAction = "C"; // Copy record
+	} else {
+		$sAction = "I"; // Display blank record
+	}
+} else {
+
+	// Get fields from form
+	$x_id_tarifa_radiotv = @$_POST["x_id_tarifa_radiotv"];
+	$x_id_medio = @$_POST["x_id_medio"];
+	$x_programa = @$_POST["x_programa"];
+	$x_d1 = @$_POST["x_d1"];
+	$x_d2 = @$_POST["x_d2"];
+	$x_d3 = @$_POST["x_d3"];
+	$x_d4 = @$_POST["x_d4"];
+	$x_d5 = @$_POST["x_d5"];
+	$x_d6 = @$_POST["x_d6"];
+	$x_d7 = @$_POST["x_d7"];
+	$x_hora_ini = @$_POST["x_hora_ini"];
+	$x_hora_fin = @$_POST["x_hora_fin"];
+	$x_x15s = @$_POST["x_x15s"];
+	$x_x30s = @$_POST["x_x30s"];
+	$x_x45s = @$_POST["x_x45s"];
+	$x_x60s = @$_POST["x_x60s"];
+}
+$conn = phpmkr_db_connect(HOST, USER, PASS, DB, PORT);
+switch ($sAction) {
+	case "C": // Copy record
+		if (!LoadData($conn)) { // Load record
+			$_SESSION[ewSessionMessage] = "No se encontraron registros";
+			phpmkr_db_close($conn);
+			ob_end_clean();
+			header("Location: tarifas_radiotvlist.php");
+			exit();
+		}
+		break;
+	case "A": // Add
+		if (AddData($conn)) { // Add new record
+			$_SESSION[ewSessionMessage] = "Registro agregado satisfactoriamente";
+			phpmkr_db_close($conn);
+			ob_end_clean();
+			header("Location: tarifas_radiotvlist.php");
+			exit();
+		}
+		break;
+}
+?>
+<?php include ("header.php") ?>
+<script type="text/javascript">
+<!--
+EW_LookupFn = "ewlookup.php"; // ewlookup file name
+EW_AddOptFn = "ewaddopt.php"; // ewaddopt.php file name
+
+//-->
+</script>
+<script type="text/javascript" src="ewp.js"></script>
+<script type="text/javascript">
+<!--
+EW_dateSep = "/"; // set date separator
+EW_UploadAllowedFileExt = "gif,jpg,jpeg,bmp,png,doc,xls,pdf,zip"; // allowed upload file extension
+
+//-->
+</script>
+<script type="text/javascript">
+<!--
+function EW_checkMyForm(EW_this) {
+if (EW_this.x_hora_ini && !EW_checktime(EW_this.x_hora_ini.value)) {
+	if (!EW_onError(EW_this, EW_this.x_hora_ini, "TEXT", "Hora Incorrecta (hh:mm:ss) - Hora ini"))
+		return false; 
+}
+if (EW_this.x_hora_fin && !EW_checktime(EW_this.x_hora_fin.value)) {
+	if (!EW_onError(EW_this, EW_this.x_hora_fin, "TEXT", "Hora Incorrecta (hh:mm:ss) - Hora fin"))
+		return false; 
+}
+if (EW_this.x_x15s && !EW_checknumber(EW_this.x_x15s.value)) {
+	if (!EW_onError(EW_this, EW_this.x_x15s, "TEXT", "Número de Punto Flotante Incorrecto - 15s"))
+		return false; 
+}
+if (EW_this.x_x30s && !EW_checknumber(EW_this.x_x30s.value)) {
+	if (!EW_onError(EW_this, EW_this.x_x30s, "TEXT", "Número de Punto Flotante Incorrecto - 30s"))
+		return false; 
+}
+if (EW_this.x_x45s && !EW_checknumber(EW_this.x_x45s.value)) {
+	if (!EW_onError(EW_this, EW_this.x_x45s, "TEXT", "Número de Punto Flotante Incorrecto - 45s"))
+		return false; 
+}
+if (EW_this.x_x60s && !EW_checknumber(EW_this.x_x60s.value)) {
+	if (!EW_onError(EW_this, EW_this.x_x60s, "TEXT", "Número de Punto Flotante Incorrecto - 60s"))
+		return false; 
+}
+return true;
+}
+
+//-->
+</script>
+<script type="text/javascript">
+<!--
+	var EW_DHTMLEditors = [];
+
+//-->
+</script>
+<div align="right" style="margin:3px;">
+<button type="button" onclick="javascript:window.location='tarifas_radiotvlist.php';"><img src="images/list_all.gif" class="icon" /> Volver al listado</button>
+</div>
+<table width="100%" border="0" cellspacing="1" cellpadding="3" class="ewTableTitle">
+	<tr>
+		<td>Tarifas Radio y TV</td>
+	</tr>
+</table>
+<form name="ftarifas_radiotvadd" id="ftarifas_radiotvadd" action="tarifas_radiotvadd.php" method="post" onSubmit="return EW_checkMyForm(this);">
+<input type="hidden" name="a_add" value="A">
+<?php
+if (@$_SESSION[ewSessionMessage] != "") {
+?>
+<p><span class="ewmsg"><?php echo $_SESSION[ewSessionMessage] ?></span></p>
+<?php
+	$_SESSION[ewSessionMessage] = ""; // Clear message
+}
+?>
+<table class="ewTable">
+	<tr>
+		<td class="ewTableHeader"><span>Medio</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_id_medio">
+<?php
+$x_id_medioList = "<select id='x_id_medio' name='x_id_medio'>";
+$x_id_medioList .= "<option value=''>Por favor seleccione</option>";
+$sSqlWrk = "SELECT `id_medio`, `nombre` FROM `medios`";
+$sSqlWrk .= " WHERE (" . "`medio` = '2' OR `medio` = '3'" . ")";
+$sSqlWrk .= " ORDER BY `nombre` ";
+$rswrk = phpmkr_query($sSqlWrk,$conn) or die("Fallo al ejecutar la consulta en la línea" . __LINE__ . ": " . phpmkr_error($conn) . '<br>SQL:' . $sSqlWrk);
+if ($rswrk) {
+	$rowcntwrk = 0;
+	while ($datawrk = phpmkr_fetch_array($rswrk)) {
+		$x_id_medioList .= "<option value=\"" . htmlspecialchars($datawrk[0]) . "\"";
+		if ($datawrk["id_medio"] == @$x_id_medio) {
+			$x_id_medioList .= " selected";
+		}
+		$x_id_medioList .= ">" . $datawrk["nombre"] . "</option>";
+		$rowcntwrk++;
+	}
+}
+@phpmkr_free_result($rswrk);
+$x_id_medioList .= "</select>";
+echo $x_id_medioList;
+?>
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>Programa</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_programa">
+<input type="text" name="x_programa" id="x_programa" size="30" maxlength="200" value="<?php echo htmlspecialchars(@$x_programa) ?>">
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>L</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_d1">
+<?php 
+$ar_x_d1 = explode(",",@$x_d1);
+$x_d1Chk = "";
+$x_d1Chk .=  RenderControl(0, 0, 5, 1) .  "<input type=\"checkbox\" name=\"x_d1[]\" value=\"1\"";
+foreach ($ar_x_d1 as $cnt_x_d1) {
+	if (trim($cnt_x_d1) == "1") {
+		$x_d1Chk .= " checked";
+		break;
+	}
+}
+	$x_d1Chk .= ">" . "si" . RenderControl(0, 0, 5, 2);
+echo $x_d1Chk;
+?>
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>K</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_d2">
+<?php 
+$ar_x_d2 = explode(",",@$x_d2);
+$x_d2Chk = "";
+$x_d2Chk .=  RenderControl(0, 0, 5, 1) .  "<input type=\"checkbox\" name=\"x_d2[]\" value=\"1\"";
+foreach ($ar_x_d2 as $cnt_x_d2) {
+	if (trim($cnt_x_d2) == "1") {
+		$x_d2Chk .= " checked";
+		break;
+	}
+}
+	$x_d2Chk .= ">" . "si" . RenderControl(0, 0, 5, 2);
+echo $x_d2Chk;
+?>
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>M</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_d3">
+<?php 
+$ar_x_d3 = explode(",",@$x_d3);
+$x_d3Chk = "";
+$x_d3Chk .=  RenderControl(0, 0, 5, 1) .  "<input type=\"checkbox\" name=\"x_d3[]\" value=\"1\"";
+foreach ($ar_x_d3 as $cnt_x_d3) {
+	if (trim($cnt_x_d3) == "1") {
+		$x_d3Chk .= " checked";
+		break;
+	}
+}
+	$x_d3Chk .= ">" . "si" . RenderControl(0, 0, 5, 2);
+echo $x_d3Chk;
+?>
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>J</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_d4">
+<?php 
+$ar_x_d4 = explode(",",@$x_d4);
+$x_d4Chk = "";
+$x_d4Chk .=  RenderControl(0, 0, 5, 1) .  "<input type=\"checkbox\" name=\"x_d4[]\" value=\"1\"";
+foreach ($ar_x_d4 as $cnt_x_d4) {
+	if (trim($cnt_x_d4) == "1") {
+		$x_d4Chk .= " checked";
+		break;
+	}
+}
+	$x_d4Chk .= ">" . "si" . RenderControl(0, 0, 5, 2);
+echo $x_d4Chk;
+?>
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>V</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_d5">
+<?php 
+$ar_x_d5 = explode(",",@$x_d5);
+$x_d5Chk = "";
+$x_d5Chk .=  RenderControl(0, 0, 5, 1) .  "<input type=\"checkbox\" name=\"x_d5[]\" value=\"1\"";
+foreach ($ar_x_d5 as $cnt_x_d5) {
+	if (trim($cnt_x_d5) == "1") {
+		$x_d5Chk .= " checked";
+		break;
+	}
+}
+	$x_d5Chk .= ">" . "si" . RenderControl(0, 0, 5, 2);
+echo $x_d5Chk;
+?>
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>S</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_d6">
+<?php 
+$ar_x_d6 = explode(",",@$x_d6);
+$x_d6Chk = "";
+$x_d6Chk .=  RenderControl(0, 0, 5, 1) .  "<input type=\"checkbox\" name=\"x_d6[]\" value=\"1\"";
+foreach ($ar_x_d6 as $cnt_x_d6) {
+	if (trim($cnt_x_d6) == "1") {
+		$x_d6Chk .= " checked";
+		break;
+	}
+}
+	$x_d6Chk .= ">" . "si" . RenderControl(0, 0, 5, 2);
+echo $x_d6Chk;
+?>
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>D</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_d7">
+<?php 
+$ar_x_d7 = explode(",",@$x_d7);
+$x_d7Chk = "";
+$x_d7Chk .=  RenderControl(0, 0, 5, 1) .  "<input type=\"checkbox\" name=\"x_d7[]\" value=\"1\"";
+foreach ($ar_x_d7 as $cnt_x_d7) {
+	if (trim($cnt_x_d7) == "1") {
+		$x_d7Chk .= " checked";
+		break;
+	}
+}
+	$x_d7Chk .= ">" . "si" . RenderControl(0, 0, 5, 2);
+echo $x_d7Chk;
+?>
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>Hora ini</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_hora_ini">
+<input type="text" name="x_hora_ini" id="x_hora_ini" size="30" value="<?php echo FormatDateTime(@$x_hora_ini,3); ?>">
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>Hora fin</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_hora_fin">
+<input type="text" name="x_hora_fin" id="x_hora_fin" size="30" value="<?php echo FormatDateTime(@$x_hora_fin,3); ?>">
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>15s</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_x15s">
+<input type="text" name="x_x15s" id="x_x15s" size="30" value="<?php echo htmlspecialchars(@$x_x15s) ?>">
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>30s</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_x30s">
+<input type="text" name="x_x30s" id="x_x30s" size="30" value="<?php echo htmlspecialchars(@$x_x30s) ?>">
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>45s</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_x45s">
+<input type="text" name="x_x45s" id="x_x45s" size="30" value="<?php echo htmlspecialchars(@$x_x45s) ?>">
+</span></td>
+	</tr>
+	<tr>
+		<td class="ewTableHeader"><span>60s</span></td>
+		<td class="ewTableAltRow"><span id="cb_x_x60s">
+<input type="text" name="x_x60s" id="x_x60s" size="30" value="<?php echo htmlspecialchars(@$x_x60s) ?>">
+</span></td>
+	</tr>
+</table>
+<table class="ewTableHeader" width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td><table border="0" align="right" cellpadding="3" cellspacing="0">
+      <tr>
+        <td><button type="submit" name="btnAction" id="btnAction" value="Agregar" ><img src="images/ok.gif" border="0" class="icon" />Aceptar</button></td>
+        <td><button type="button" onclick="javascript:window.location='tarifas_radiotvlist.php';" name="cancel"><img src="images/cancel.gif" width="16" height="16" border="0" class="icon" />Cancelar </button></td>
+      </tr>
+    </table></td>
+  </tr>
+</table>
+</form>
+<?php include ("footer.php") ?>
+<?php
+phpmkr_db_close($conn);
+?>
+<?php
+
+//-------------------------------------------------------------------------------
+// Function LoadData
+// - Variables setup: field variables
+
+function LoadData($conn)
+{
+	global $x_id_tarifa_radiotv;
+	$sFilter = ewSqlKeyWhere;
+	if (!is_numeric($x_id_tarifa_radiotv)) return false;
+	$x_id_tarifa_radiotv =  (get_magic_quotes_gpc()) ? stripslashes($x_id_tarifa_radiotv) : $x_id_tarifa_radiotv;
+	$sFilter = str_replace("@id_tarifa_radiotv", AdjustSql($x_id_tarifa_radiotv), $sFilter); // Replace key value
+	$sSql = ewBuildSql(ewSqlSelect, ewSqlWhere, ewSqlGroupBy, ewSqlHaving, ewSqlOrderBy, $sFilter, "", "");
+	$rs = phpmkr_query($sSql,$conn) or die("Fallo al ejecutar la consulta en la línea" . __LINE__ . ": " . phpmkr_error($conn) . '<br>SQL: ' . $sSql);
+	if (phpmkr_num_rows($rs) == 0) {
+		$bLoadData = false;
+	} else {
+		$bLoadData = true;
+		$row = phpmkr_fetch_array($rs);
+
+		// Get the field contents
+		$GLOBALS["x_id_tarifa_radiotv"] = $row["id_tarifa_radiotv"];
+		$GLOBALS["x_id_medio"] = $row["id_medio"];
+		$GLOBALS["x_programa"] = $row["programa"];
+		$GLOBALS["x_d1"] = $row["d1"];
+		$GLOBALS["x_d2"] = $row["d2"];
+		$GLOBALS["x_d3"] = $row["d3"];
+		$GLOBALS["x_d4"] = $row["d4"];
+		$GLOBALS["x_d5"] = $row["d5"];
+		$GLOBALS["x_d6"] = $row["d6"];
+		$GLOBALS["x_d7"] = $row["d7"];
+		$GLOBALS["x_hora_ini"] = $row["hora_ini"];
+		$GLOBALS["x_hora_fin"] = $row["hora_fin"];
+		$GLOBALS["x_x15s"] = $row["15s"];
+		$GLOBALS["x_x30s"] = $row["30s"];
+		$GLOBALS["x_x45s"] = $row["45s"];
+		$GLOBALS["x_x60s"] = $row["60s"];
+	}
+	phpmkr_free_result($rs);
+	return $bLoadData;
+}
+?>
+<?php
+
+//-------------------------------------------------------------------------------
+// Function AddData
+// - Add Data
+// - Variables used: field variables
+
+function AddData($conn)
+{
+	global $x_id_tarifa_radiotv;
+	$sFilter = ewSqlKeyWhere;
+
+	// Check for duplicate key
+	$bCheckKey = true;
+	if ((@$x_id_tarifa_radiotv == "") || (is_null(@$x_id_tarifa_radiotv))) {
+		$bCheckKey = false;
+	} else {
+		$sFilter = str_replace("@id_tarifa_radiotv", AdjustSql($x_id_tarifa_radiotv), $sFilter); // Replace key value
+	}
+	if ($bCheckKey) {
+		$sSqlChk = ewBuildSql(ewSqlSelect, ewSqlWhere, ewSqlGroupBy, ewSqlHaving, ewSqlOrderBy, $sFilter, "");
+		$rsChk = phpmkr_query($sSqlChk, $conn) or die("Fallo al ejecutar la consulta en la línea" . __LINE__ . ": " . phpmkr_error($conn) . '<br>SQL: ' . $sSqlChk);
+		if (phpmkr_num_rows($rsChk) > 0) {
+			$_SESSION[ewSessionMessage] = "Valor Duplicado para la Clave Primaria";
+			phpmkr_free_result($rsChk);
+			return false;
+		}
+		phpmkr_free_result($rsChk);
+	}
+
+	// Field id_medio
+	$theValue = ($GLOBALS["x_id_medio"] != "") ? intval($GLOBALS["x_id_medio"]) : "NULL";
+	$fieldList["`id_medio`"] = $theValue;
+
+	// Field programa
+	$theValue = (!get_magic_quotes_gpc()) ? addslashes($GLOBALS["x_programa"]) : $GLOBALS["x_programa"]; 
+	$theValue = ($theValue != "") ? " '" . $theValue . "'" : "NULL";
+	$fieldList["`programa`"] = $theValue;
+
+	// Field d1
+	$theValue = $GLOBALS["x_d1"][0];
+	$theValue = ($theValue != "") ? intval($theValue) : "NULL";
+	$fieldList["`d1`"] = $theValue;
+
+	// Field d2
+	$theValue = $GLOBALS["x_d2"][0];
+	$theValue = ($theValue != "") ? intval($theValue) : "NULL";
+	$fieldList["`d2`"] = $theValue;
+
+	// Field d3
+	$theValue = $GLOBALS["x_d3"][0];
+	$theValue = ($theValue != "") ? intval($theValue) : "NULL";
+	$fieldList["`d3`"] = $theValue;
+
+	// Field d4
+	$theValue = $GLOBALS["x_d4"][0];
+	$theValue = ($theValue != "") ? intval($theValue) : "NULL";
+	$fieldList["`d4`"] = $theValue;
+
+	// Field d5
+	$theValue = $GLOBALS["x_d5"][0];
+	$theValue = ($theValue != "") ? intval($theValue) : "NULL";
+	$fieldList["`d5`"] = $theValue;
+
+	// Field d6
+	$theValue = $GLOBALS["x_d6"][0];
+	$theValue = ($theValue != "") ? intval($theValue) : "NULL";
+	$fieldList["`d6`"] = $theValue;
+
+	// Field d7
+	$theValue = $GLOBALS["x_d7"][0];
+	$theValue = ($theValue != "") ? intval($theValue) : "NULL";
+	$fieldList["`d7`"] = $theValue;
+
+	// Field hora_ini
+	$theValue = ($GLOBALS["x_hora_ini"] != "") ? " '" . $GLOBALS["x_hora_ini"] . "'" : "Null";
+	$fieldList["`hora_ini`"] = $theValue;
+
+	// Field hora_fin
+	$theValue = ($GLOBALS["x_hora_fin"] != "") ? " '" . $GLOBALS["x_hora_fin"] . "'" : "Null";
+	$fieldList["`hora_fin`"] = $theValue;
+
+	// Field 15s
+	$theValue = ($GLOBALS["x_x15s"] != "") ? doubleval($GLOBALS["x_x15s"]) : "NULL";
+	$fieldList["`15s`"] = $theValue;
+
+	// Field 30s
+	$theValue = ($GLOBALS["x_x30s"] != "") ? doubleval($GLOBALS["x_x30s"]) : "NULL";
+	$fieldList["`30s`"] = $theValue;
+
+	// Field 45s
+	$theValue = ($GLOBALS["x_x45s"] != "") ? doubleval($GLOBALS["x_x45s"]) : "NULL";
+	$fieldList["`45s`"] = $theValue;
+
+	// Field 60s
+	$theValue = ($GLOBALS["x_x60s"] != "") ? doubleval($GLOBALS["x_x60s"]) : "NULL";
+	$fieldList["`60s`"] = $theValue;
+
+	// Inserting event
+	if (Recordset_Inserting($fieldList)) {
+
+		// Insert
+		$sSql = "INSERT INTO `tarifas_radiotv` (";
+		$sSql .= implode(",", array_keys($fieldList));
+		$sSql .= ") VALUES (";
+		$sSql .= implode(",", array_values($fieldList));
+		$sSql .= ")";	
+		phpmkr_query($sSql, $conn) or die("Fallo al ejecutar la consulta en la línea" . __LINE__ . ": " . phpmkr_error($conn) . '<br>SQL: ' . $sSql);
+		$fieldList["`id_tarifa_radiotv`"] = phpmkr_insert_id($conn);
+		$result = (phpmkr_affected_rows($conn) > 0);
+
+		// Inserted event
+		if ($result) Recordset_Inserted($fieldList);
+	} else {
+		$result = false;
+	}
+	return $result;
+}
+
+// Inserting event
+function Recordset_Inserting(&$newrs)
+{
+
+	// Enter your customized codes here
+	return true;
+}
+
+// Inserted event
+function Recordset_Inserted($newrs)
+{
+	$table = "tarifas_radiotv";
+}
+?>
