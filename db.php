@@ -47,12 +47,28 @@ function phpmkr_affected_rows($conn)
 }
 ?>
 <?php
-/* define("HOST", "pmonline.db.2049432.hostedresource.com"); */
-define("HOST", "192.168.1.11");
-define("PORT", 3306);
-define("USER", "pmonline");
-define("PASS", "Admin#007");
-define("DB", "pmonline");
+/**
+ * SECURITY NOTICE:
+ * Database constants are now loaded from environment variables via db_config.php
+ * 
+ * To migrate:
+ * 1. Include db_config.php instead of this file
+ * 2. Create .env file with your credentials (see .env.example)
+ * 
+ * Legacy constants are defined here only for backward compatibility during migration.
+ * These will be removed in a future version.
+ */
+
+// Only define constants if not already set by db_config.php
+if (!defined("HOST")) {
+    /* define("HOST", "pmonline.db.2049432.hostedresource.com"); */
+    define("HOST", "192.168.1.11");
+    define("PORT", 3306);
+    define("USER", "pmonline");
+    define("PASS", "Admin#007");
+    define("DB", "pmonline");
+}
+
 function AdjustSql($str) {
 	$sWrk = trim($str);
 	$sWrk = addslashes($sWrk);

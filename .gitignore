@@ -1,0 +1,20 @@
+# Environment variables - NEVER commit these!
+.env
+.env.local
+.env.*.local
+
+# PHP
+*.log
+vendor/
+composer.phar
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
