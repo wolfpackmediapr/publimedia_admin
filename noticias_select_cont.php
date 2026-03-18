@@ -3,7 +3,7 @@ if (!isset($_SESSION)) {
   session_start();
 }
 require_once "lib/common.php";
-require_once 'db.php';
+require_once 'db.config.php';
 $conn = new mysqli(HOST,USER,PASS,DB);
 
 if ( @$_REQUEST['fecha'] != ''){

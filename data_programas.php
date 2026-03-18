@@ -1,5 +1,5 @@
 <?php 
-require_once 'db.php';
+require_once 'db.config.php';
 $conn = new mysqli(HOST,USER,PASS,DB);
 
 	header('Content-type: text/plain');

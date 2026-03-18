@@ -1,7 +1,7 @@
 <?
 header("Cache-Control: no-store, no-cache, must-revalidate");
 printf("<%sxml version=\"1.0\" encoding=\"UTF-8\"%s>\n","?","?");
-require_once 'db.php';
+require_once 'db.config.php';
 $conn = new mysqli(HOST,USER,PASS,DB);
 require_once 'lib/common.php';
 

@@ -8,7 +8,7 @@ if ( !isset($_SESSION['id_usuario']) ) {
   exit;
 }
 
-require_once 'db.php';
+require_once 'db.config.php';
 $conn = new mysqli(HOST,USER,PASS,DB);
 require_once 'lib/common.php';
 require_once 'lang/'.$_SESSION['idioma'].'.php';

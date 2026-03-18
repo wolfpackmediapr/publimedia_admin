@@ -21,7 +21,7 @@ if (($ewCurSec & ewAllowView) != ewAllowView) {
 }
 
 
-require_once 'db.php';
+require_once 'db.config.php';
 $conn = new mysqli(HOST,USER,PASS,DB);
 require_once 'lib/common.php';
 
