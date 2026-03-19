@@ -1,13 +1,14 @@
 <?php 
 session_start();
 ob_start();
+
+// Include security headers
+require_once('security-headers.php');
 ?>
 <?php
+// Legacy cache control headers (now also handled by security-headers.php)
 header("Expires: Mon, 26 Jul 1997 05:00:00 GMT"); // Date in the past
 header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT"); // Always modified
-header("Cache-Control: private, no-store, no-cache, must-revalidate"); // HTTP/1.1 
-header("Cache-Control: post-check=0, pre-check=0", false);
-header("Pragma: no-cache"); // HTTP/1.0
 ?>
 <?php include ("ewconfig.php") ?>
 <?php include ("db.php") ?>
@@ -42,7 +43,7 @@ if (@$_POST["submit"] != "") {
 		header("Location: frame.php");
 		exit();
 	} else {
-		$_SESSION[ewSessionMessage] = "Identificación de Usuario o Contraseña Incorrecta";
+		$_SESSION[ewSessionMessage] = "Identificaciï¿½n de Usuario o Contraseï¿½a Incorrecta";
 	}
 } else {
 	if (IsLoggedIn()) {
@@ -77,11 +78,11 @@ if (@$_POST["submit"] != "") {
 <!--
 function EW_checkMyForm(EW_this) {
 	if (!EW_hasValue(EW_this.username, "TEXT" )) {
-		if  (!EW_onError(EW_this, EW_this.username, "TEXT", "Por favor ingrese una Identificación de Usuario"))
+		if  (!EW_onError(EW_this, EW_this.username, "TEXT", "Por favor ingrese una Identificaciï¿½n de Usuario"))
 			return false;
 	}
 	if (!EW_hasValue(EW_this.password, "PASSWORD" )) {
-		if (!EW_onError(EW_this, EW_this.password, "PASSWORD", "Por favor ingrese contraseña"))
+		if (!EW_onError(EW_this, EW_this.password, "PASSWORD", "Por favor ingrese contraseï¿½a"))
 			return false;
 	}
 	return true;
@@ -170,7 +171,7 @@ function ValidateUser($Username,$Password)
 	$Username = (!get_magic_quotes_gpc()) ? addslashes($Username) : $Username;
 	$sFilter = "(`usuario` = '" . AdjustSql($Username) . "')";
 	$sSql = ewBuildSql(ewSqlSelect, ewSqlWhere, ewSqlGroupBy, ewSqlHaving, ewSqlOrderBy, $sFilter, "", "");
-	$query = phpmkr_query($sSql,$conn) or die("Fallo al ejecutar la consulta en la línea" . __LINE__ . ": " . phpmkr_error($conn) . '<br>SQL: ' . $sSql);
+	$query = phpmkr_query($sSql,$conn) or die("Fallo al ejecutar la consulta en la lï¿½nea" . __LINE__ . ": " . phpmkr_error($conn) . '<br>SQL: ' . $sSql);
 	if (phpmkr_num_rows($query) > 0) {
 		$rs = phpmkr_fetch_array($query);
 		if ($CaseSensitive) {
